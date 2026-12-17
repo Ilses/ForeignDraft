@@ -2,7 +2,8 @@
 rem Foreign Draft updater: downloads the newest release from github.com/Ilses/ForeignDraft and replaces
 rem mods\ForeignDraft next to this file. It never touches mods\ForeignDraftSave (your progress).
 cd /d "%~dp0"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$f = '%~f0'; Invoke-Expression ((Get-Content -LiteralPath $f -Raw) -split '#POWERSHELL#\r?\n', 2)[1]"
+set "FD_BAT=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-Expression ((Get-Content -LiteralPath $env:FD_BAT -Raw) -split '#POWERSHELL#\r?\n', 2)[1]"
 echo.
 pause
 exit /b
